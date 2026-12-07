@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR LITTLE HOME ONLINE</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <h1>OUR LITTLE HOME</h1>
+    <p>입주 티켓에 적힌 코드를 입력해 주세요.</p>
+    <input id="code" placeholder="예: 03-K7M2QX" autocomplete="off">
+    <button id="enter">입주하기</button>
+    <p class="hint">지금은 테스트 단계라서 아무 코드나 입력하면 들어갈 수 있어요.<br>(Firebase 연결은 6단계에서 해요)</p>
+  </main>
+  <script>
+    document.getElementById('enter').onclick = () => { location.href = 'game.html'; };
+    document.getElementById('code').addEventListener('keydown', e => { if (e.key === 'Enter') location.href = 'game.html'; });
+  </script>
+</body>
+</html>

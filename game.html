@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>OUR LITTLE HOME ONLINE</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="topbar"><b>OUR LITTLE HOME ONLINE</b><span id="status">● 테스트 모드 (혼자 접속)</span></header>
+<div class="tabs">
+  <button data-tab="friends">친구</button><button data-tab="world" class="on">월드</button><button data-tab="chat">채팅</button>
+</div>
+<div class="layout" data-show="world">
+  <aside class="panel" id="friends"><h2>친구 목록</h2><ul id="friendList"></ul></aside>
+  <section class="stage">
+    <div class="screen" id="screen"><canvas id="game" width="320" height="180"></canvas><div id="overlay"></div></div>
+    <div class="pad" id="pad">
+      <button data-d="up">▲</button><button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button>
+    </div>
+  </section>
+  <aside class="panel" id="chat">
+    <h2>채팅</h2>
+    <div id="log"></div>
+    <form id="chatForm"><input id="msg" maxlength="100" placeholder="메시지 입력" autocomplete="off"><button>보내기</button></form>
+  </aside>
+</div>
+<script src="js/config.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

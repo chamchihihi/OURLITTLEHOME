@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>캐릭터 시트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<style>body{background:#8fc874;font-family:Galmuri11,sans-serif;padding:12px;margin:0}
+#sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:4px}
+canvas{image-rendering:pixelated;width:80px;height:100px;background:#a7d48a}
+.row{display:flex;align-items:center;gap:4px;font-size:13px}.row b{width:78px}
+button{font-family:inherit;margin-bottom:8px}</style></head>
+<body><button id="t">동복 ↔ 하복</button><div id="sheet"></div>
+<script src="js/config.js"></script><script src="js/characters.js"></script>
+<script>
+function draw(){const sh=document.getElementById('sheet');sh.innerHTML='';
+RESIDENTS.forEach(r=>{const d=document.createElement('div');d.className='row';d.innerHTML='<b>'+r.id+' '+r.name+'</b>';
+['down','up','left','right'].forEach(dir=>{const c=document.createElement('canvas');c.width=16;c.height=20;c.getContext('2d').drawImage(makeSprite(r,dir,0),0,0);d.append(c)});sh.append(d)})}
+document.getElementById('t').onclick=()=>{GAME.season=GAME.season==='winter'?'summer':'winter';draw()};draw();
+</script></body></html>
